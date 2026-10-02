@@ -189,8 +189,7 @@ end
   guest](https://libvirt.org/formatdomain.html#hypervisor-features). Useful for
   [GPU passthrough](#pci-device-passthrough) on stubborn drivers. Default is false.
 * `video_type` - Sets the graphics card type exposed to the guest.  Defaults to
-  "virtio" if `video_accel3d` is `true`, otherwise "cirrus", or "virtio" if the
-  host does not support "cirrus".  [Possible
+  "virtio", or "cirrus" if the host does not support "virtio".  [Possible
   values](http://libvirt.org/formatdomain.html#video-devices) are "vga",
   "cirrus", "vmvga", "xen", "vbox", "qxl", "virtio", or "none". When set to
   "none" no video device is added and the other `video_*` settings are ignored.

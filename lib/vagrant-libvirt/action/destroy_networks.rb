@@ -1,13 +1,12 @@
 # frozen_string_literal: true
 
 require 'log4r'
-require 'nokogiri'
 
 module VagrantPlugins
   module ProviderLibvirt
     module Action
       # Destroy all networks created for this specific domain. Skip
-      # removing if network has still active connections.
+      # removing if anything is still attached to the network.
       class DestroyNetworks
         def initialize(app, _env)
           @logger = Log4r::Logger.new('vagrant_libvirt::action::destroy_networks')
@@ -56,11 +55,11 @@ module VagrantPlugins
               end
             end
 
-            # Skip removing if network has still active connections.
-            xml = Nokogiri::XML(libvirt_network.xml_desc)
-            connections = xml.xpath('/network/@connections').first
-            unless connections.nil?
-              @logger.info 'Still has connections so will not undefine'
+            # Skip removing if anything is still attached to the network. The
+            # connections attribute in its XML is lost after a live update.
+            # libvirt refuses to list the ports of an inactive network.
+            if libvirt_network.active? && libvirt_network.list_all_ports.any?
+              @logger.info 'Still has ports so will not undefine'
               created_networks << network_uuid
               next
             end

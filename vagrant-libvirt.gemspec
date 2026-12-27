@@ -22,6 +22,8 @@ Gem::Specification.new do |s|
 
   s.add_runtime_dependency 'fog-libvirt', '>= 0.13.2'
   s.add_runtime_dependency 'fog-core', '~> 2'
+  # Network#list_all_ports
+  s.add_runtime_dependency 'ruby-libvirt', '>= 0.8.4.1'
   s.add_runtime_dependency 'rexml'
   s.add_runtime_dependency 'xml-simple'
   s.add_runtime_dependency 'diffy'
